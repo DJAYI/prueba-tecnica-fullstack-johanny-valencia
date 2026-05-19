@@ -301,7 +301,7 @@ Todos los endpoints se sirven bajo el contexto `/api`.
 ## Enlaces Importantes
 
 - **Video de YouTube explicando la solucion**: [PENDIENTE]
-- **URL de despliegue en la nube**: [PENDIENTE]
+- **URL de despliegue en la nube**: [Despliegue en Instancia AWS EC2](http://3.12.148.0/)
 
 ---
 
