@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: sticker_prove_backend
+  datasource:
+    url: ${DB_URL:jdbc:sqlserver://sqlserver:1433;database=SiscarV2;encrypt=false;trustServerCertificate=true}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:MyStrongPass2026!}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  servlet:
+    context-path: /api
+
+app:
+  production:
+    cors:
+      allowed:
+        origins: http://localhost:4200

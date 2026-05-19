@@ -1,0 +1,151 @@
+<div class="flex flex-row gap-4">
+    <aside class="w-sm h-screen px-4 border-e">
+        <app-empresa-selector></app-empresa-selector>
+
+        <hlm-separator></hlm-separator>
+
+        <form class="mt-2.5" (submit)="registrarSticker($event)">
+           
+            <fieldset [disabled]="_isFormDisabled()" class="border-0 p-0 m-0 min-w-0">
+                <hlm-field-group>
+
+                    <hlm-field class="flex flex-row items-center pt-2.5">
+                        <hlm-checkbox inputId="esTemporal" [formField]="form.esTemporal"></hlm-checkbox>
+                        <label hlmFieldLabel for="esTemporal">Es Temporal</label>
+                    </hlm-field>
+
+                    <div class="flex flex-col gap-3 pt-2.5">
+                        <hlm-field class="flex flex-col">
+                            <label hlmFieldLabel for="fechaSolicitud">Fecha de Entrada - Fecha de Salida</label>
+
+                            
+                            <hlm-date-range-picker (dateChange)="onDateChange($event)" [autoCloseOnEndSelection]="true" [formatDates]="formatDates"
+                                buttonId="fechaSolicitud" class="w-full">
+                                <span>Ingrese el rango de fechas</span>
+                            </hlm-date-range-picker>
+
+                            @if ((form.fechaEntrada().touched() && form.fechaEntrada().invalid()) || (form.fechaSalida().touched() &&
+                            form.fechaSalida().invalid())) {
+                            <hlm-field-error>
+                                @for (error of form.fechaEntrada().errors(); track error) {
+                                <span class="block">{{ error.message }}</span>
+                                }
+                            </hlm-field-error>
+                            }
+                        </hlm-field>
+
+                        <div class="flex flex-row gap-2">
+                            <hlm-field>
+                                <label hlmFieldLabel for="horaInicio">Hora de Entrada</label>
+                                <input hlmInput id="horaInicio" type="time" [formField]="form.horaEntrada" />
+
+                                @if (form.horaEntrada().touched() && form.horaEntrada().invalid()) {
+                                <hlm-field-error>
+                                    @for (error of form.horaEntrada().errors(); track error) {
+                                    <span class="block">{{ error.message }}</span>
+                                    }
+                                </hlm-field-error>
+                                }
+                            </hlm-field>
+
+                            <hlm-field>
+                                <label hlmFieldLabel for="horaFin">Hora de Salida</label>
+                                <input hlmInput id="horaFin" type="time" [formField]="form.horaSalida" />
+
+                                @if (form.horaSalida().touched() && form.horaSalida().invalid()) {
+                                <hlm-field-error>
+                                    @for (error of form.horaSalida().errors(); track error) {
+                                    <span class="block">{{ error.message }}</span>
+                                    }
+                                </hlm-field-error>
+                                }
+                            </hlm-field>
+                        </div>
+                    </div>
+
+                    <hlm-separator class="my-4" />
+
+                    <div class="flex flex-col gap-3">
+                        <hlm-field class="flex flex-col gap-2">
+                            <label hlmFieldLabel for="solicitudTypeId">Tipos de Solicitud</label>
+                            <hlm-select [itemToString]="itemTipoSolicitudToString" [formField]="form.tipoSolicitudId">
+                                <hlm-select-trigger class="w-full" [buttonId]="'solicitudTypeId'">
+                                    <hlm-select-value placeholder="Seleccione el tipo de solicitud" />
+                                </hlm-select-trigger>
+                                <hlm-select-content *hlmSelectPortal showScroll class="max-h-60">
+                                    <hlm-select-group>
+                                        <hlm-select-label>Tipos de Solicitud</hlm-select-label>
+                                        @for (item of _tiposSolicitudReadonly(); track item.id) {
+                                        <hlm-select-item [value]="item.id">{{ item.name }}</hlm-select-item>
+                                        }
+                                    </hlm-select-group>
+                                </hlm-select-content>
+                            </hlm-select>
+
+                            @if (form.tipoSolicitudId().touched() && form.tipoSolicitudId().invalid()) {
+                            <hlm-field-error>
+                                @for (error of form.tipoSolicitudId().errors(); track error) {
+                                <span class="block">{{ error.message }}</span>
+                                }
+                            </hlm-field-error>
+                            }
+                        </hlm-field>
+
+                        <hlm-field class="flex flex-col gap-2">
+                            <label hlmFieldLabel for="areaId">Áreas</label>
+                            <hlm-select-multiple [formField]="form.areaIds">
+                                <hlm-select-trigger class="w-full" [buttonId]="'areaId'">
+                                    <hlm-select-placeholder>
+                                        <ng-icon [name]="'lucideBuilding2'" />
+                                        <span>Seleccione un Área</span>
+                                    </hlm-select-placeholder>
+                                    <ng-template hlmSelectValues let-values>
+                                        <hlm-select-values-content>
+                                            {{ values[0].name }}
+                                            @if (values.length > 1) {
+                                            (+{{ values.length - 1 }} more)
+                                            }
+                                        </hlm-select-values-content>
+                                    </ng-template>
+                                </hlm-select-trigger>
+                                <hlm-select-content *hlmSelectPortal showScroll class="max-h-60">
+                                    <hlm-select-group>
+                                        <hlm-select-label>Areas</hlm-select-label>
+                                        @for (item of _areasReadonly(); track item.id) {
+                                        <hlm-select-item [value]="item">{{ item.name }}</hlm-select-item>
+                                        }
+                                    </hlm-select-group>
+                                </hlm-select-content>
+                            </hlm-select-multiple>
+
+                            @if (form.areaIds().touched() && form.areaIds().invalid()) {
+                            <hlm-field-error>
+                                @for (error of form.areaIds().errors(); track error) {
+                                <span class="block">{{ error.message }}</span>
+                                }
+                            </hlm-field-error>
+                            }
+                        </hlm-field>
+                    </div>
+
+                </hlm-field-group>
+            </fieldset>
+
+            <button type="submit" hlmBtn class="w-full mt-10" [disabled]="form().invalid() || saving()">
+                @if (saving()) {
+                    <hlm-spinner data-icon="inline-start" />
+                    Guardando...
+                }@else {
+                    Registrar Permiso
+                }
+            </button>
+        </form>
+    </aside>
+    <main class="px-4 w-full">
+        <hlm-card class="w-full min-h-screen px-4 py-4">
+            @if (_empresaSelected()) {
+                <app-empleado-data-table></app-empleado-data-table>
+            }
+        </hlm-card>
+    </main>
+</div>

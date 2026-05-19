@@ -1,0 +1,63 @@
+<div class="flex gap-4 px-4 py-2">
+
+    <hlm-card class="no-imprimir w-full max-h-screen h-screen overflow-y-auto px-4 py-2">
+        <app-sticker-data-table/>
+    </hlm-card>
+
+    <aside class="w-2xl">
+        @if (_stickerDetails()) {
+            <hlm-card id="sticker-card" class="w-125 p-4 border border-gray-300 shadow-sm bg-white">
+                <div class="flex flex-row items-start pe-6 gap-4">
+            
+                    <div class="flex flex-col items-center">
+                        <img [src]="_stickerDetails()?.empleado?.imageUrl ?? 'https://www.citypng.com/public/uploads/preview/white-user-member-guest-icon-png-image-701751695037005zdurfaim0y.png'"
+                            class="w-32 h-40 object-cover border border-black rounded-sm" alt="Foto Empleado" />
+                        <span class="text-xl font-bold mt-1">{{ _stickerDetails()?.id }}</span>
+            
+                        <div class="text-[12px] font-bold mt-2 self-start leading-tight">
+                            <div>HE: {{ _stickerDetails()?.entryTime }}</div>
+                            <div>HS: {{ _stickerDetails()?.exitTime }}</div>
+                        </div>
+                    </div>
+            
+                    <div class="flex-1 flex flex-col pt-2 gap-1.5">
+                        <h2 class="font-semibold leading-tight uppercase">
+                            {{ _stickerDetails()?.solicitud?.empresaName }}
+                        </h2>
+                        <h2 class="text-lg font-bold leading-tight uppercase">
+                            {{ _stickerDetails()?.empleado?.firstname }} {{ _stickerDetails()?.empleado?.lastname }}
+                        </h2>
+            
+                        <div class="mt-4 text-sm">
+                            <div class="font-semibold text-base">
+                                {{ _stickerDetails()?.empleado?.identificationNumber }}
+                            </div>
+            
+                            <div class="mt-2 flex gap-x-2">
+                                <span class="font-bold">FE:</span>
+                                <span>{{ _stickerDetails()?.entryDate | date: 'M/dd/yyyy' }}</span>
+                            </div>
+            
+                            <div class="mt-1">
+                                <div class="text-red-600 text-xs font-semibold">Fecha Salida</div>
+                                <div class="text-red-600 font-bold">
+                                    {{ _stickerDetails()?.exitDate | date: 'M/dd/yyyy' }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <div class="flex flex-row gap-2 pt-8">
+                        @for (area of _stickerDetails()?.solicitud?.areas; track $index) {
+                        <span class="text-2xl font-bold tracking-tighter">{{ area }}</span>
+                        }
+                    </div>
+            
+                </div>
+            </hlm-card>
+            <button hlmBtn (click)="imprimirSticker()" class="w-full px-4 my-3.5">
+                Imprimir Sticker
+            </button>
+        }
+    </aside>
+</div>
